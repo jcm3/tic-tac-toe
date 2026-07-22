@@ -1,0 +1,130 @@
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --text: #1a1a1a;
+  --muted: #6b7280;
+  --line: #d7dae0;
+  --x-color: #2563eb;
+  --o-color: #dc2626;
+  --accent: #111827;
+  --win-bg: #dcfce7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181c;
+    --surface: #212226;
+    --text: #f2f2f3;
+    --muted: #9aa0a8;
+    --line: #35373d;
+    --x-color: #60a5fa;
+    --o-color: #f87171;
+    --accent: #f2f2f3;
+    --win-bg: #14532d;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  width: min(100%, 420px);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.status {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--muted);
+  min-height: 1.5em;
+}
+
+.status.win {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.cell {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  font-size: clamp(2rem, 10vw, 3rem);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text);
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.cell:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--surface) 85%, var(--accent));
+}
+
+.cell:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.cell.x {
+  color: var(--x-color);
+}
+
+.cell.o {
+  color: var(--o-color);
+}
+
+.cell.win-cell {
+  background: var(--win-bg);
+  border-color: var(--x-color);
+}
+
+.reset {
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  cursor: pointer;
+}
+
+.reset:hover {
+  opacity: 0.9;
+}
